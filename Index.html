@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TapRide – Lean Canvas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #00C896;
+    --green-d: #009E78;
+    --dark:    #0D1117;
+    --card:    #161B22;
+    --border:  #21262D;
+    --text:    #E6EDF3;
+    --muted:   #8B949E;
+    --accent:  #F7C948;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--green);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--green); }
+
+  .tagline {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* UVP banner — the signature element */
+  .uvp-banner {
+    background: linear-gradient(135deg, var(--green-d) 0%, #00A87A 60%, #007A5A 100%);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .uvp-banner::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .uvp-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 10px;
+  }
+
+  .uvp-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  .uvp-text em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* Grid */
+  .canvas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--green); }
+
+  .card.full { grid-column: 1 / -1; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    font-size: 18px;
+    width: 36px; height: 36px;
+    background: rgba(0,200,150,0.1);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--green);
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #C9D1D9;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 11px;
+  }
+
+  /* Revenue row */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .metric-chip {
+    background: rgba(0,200,150,0.08);
+    border: 1px solid rgba(0,200,150,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .metric-chip .val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .metric-chip .lbl {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 500px) {
+    .canvas-grid { grid-template-columns: 1fr; }
+    .card.full { grid-column: 1; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🚌</div>
+    <div class="logo-text">Tap<span>Ride</span></div>
+  </div>
+  <div class="tagline">Lean Canvas · OAU Campus Transit</div>
+</header>
+
+<!-- UVP — Signature Element -->
+<div class="uvp-banner">
+  <div class="uvp-label">⭐ Unique Value Proposition</div>
+  <div class="uvp-text">
+    TapRide lets OAU students pay for campus buses <em>instantly</em> with a QR code scan —
+    <em>no cash, no queues, no lost tickets.</em>
+  </div>
+</div>
+
+<div class="canvas-grid">
+
+  <!-- Problem -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">😤</div>
+      <div class="card-title">Problem</div>
+    </div>
+    <ul>
+      <li>Long queues to buy paper tickets</li>
+      <li>Tickets get lost or damaged easily</li>
+      <li>No cashless option on campus buses</li>
+      <li>Slow boarding = wasted student time</li>
+    </ul>
+  </div>
+
+  <!-- Solution -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💡</div>
+      <div class="card-title">Solution</div>
+    </div>
+    <ul>
+      <li>QR code scan-to-pay at bus entry</li>
+      <li>Digital wallet — top up from anywhere</li>
+      <li>Instant payment confirmation</li>
+      <li>NFC tap (Phase 2 upgrade)</li>
+    </ul>
+  </div>
+
+  <!-- Customer Segments -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👥</div>
+      <div class="card-title">Customer Segments</div>
+    </div>
+    <ul>
+      <li>OAU students using campus shuttles daily</li>
+      <li>Early adopters: tech-savvy students</li>
+      <li>Staff who commute within campus</li>
+    </ul>
+  </div>
+
+  <!-- Channels -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📣</div>
+      <div class="card-title">Channels</div>
+    </div>
+    <ul>
+      <li>WhatsApp & departmental groups</li>
+      <li>Student Union partnership</li>
+      <li>Campus notice boards & posters</li>
+      <li>Word-of-mouth at bus stops</li>
+    </ul>
+  </div>
+
+  <!-- Revenue -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💰</div>
+      <div class="card-title">Revenue Streams</div>
+    </div>
+    <ul>
+      <li>Small % fee per transaction</li>
+      <li>Premium wallet top-up plans</li>
+      <li>Partnership with transport dept.</li>
+    </ul>
+  </div>
+
+  <!-- Cost Structure -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🧾</div>
+      <div class="card-title">Cost Structure</div>
+    </div>
+    <ul>
+      <li>App hosting & cloud backend</li>
+      <li>QR code hardware printing</li>
+      <li>Payment gateway integration</li>
+      <li>Maintenance & support</li>
+    </ul>
+  </div>
+
+  <!-- Key Metrics — full width -->
+  <div class="card full">
+    <div class="card-header">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Key Metrics</div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-chip">
+        <div class="val">Rides/day</div>
+        <div class="lbl">Daily QR payments</div>
+      </div>
+      <div class="metric-chip">
+        <div class="val">Wallet tops</div>
+        <div class="lbl">Top-ups per week</div>
+      </div>
+      <div class="metric-chip">
+        <div class="val">Uptime %</div>
+        <div class="lbl">System availability</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unfair Advantage -->
+  <div class="card full">
+    <div class="card-header">
+      <div class="card-icon">🏆</div>
+      <div class="card-title">Unfair Advantage</div>
+    </div>
+    <ul>
+      <li>Built by an OAU student — deep insider knowledge of the problem</li>
+      <li>First mover on campus digital transit payments in OAU</li>
+      <li>Direct relationships with Student Union & transport authorities</li>
+      <li>QR → NFC roadmap makes it hard to replicate quickly</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>TapRide · Obafemi Awolowo University · 2024</footer>
+
+</body>
+  </html>
+        
